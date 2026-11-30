@@ -1,0 +1,46 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.5; }
+
+/* Cellar (404 page) */
+.cellar { background: #01030a; color: #f1e6d6; height: 100vh; height: 100dvh; overflow: hidden; }
+#room { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+header, main { position: fixed; left: 0; right: 0; text-align: center; padding: 12px; pointer-events: none; text-shadow: 0 0 6px #000, 0 0 2px #000; }
+header { top: 0; background: linear-gradient(rgba(1, 3, 10, .82) 65%, transparent); }
+main { bottom: 0; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); }
+h1 { font-size: 1.15rem; font-weight: normal; letter-spacing: .06em; }
+header p { font-size: .9rem; color: #cbbfae; }
+code { color: #ff8488; overflow-wrap: anywhere; }
+#hint { font-size: .85rem; color: #b5a996; margin-bottom: 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.controls > * { pointer-events: auto; font: inherit; font-size: .95rem; color: #f1e6d6; background: #12090c; border: 1px solid #8a7a6a; border-radius: 3px; padding: 9px 14px; text-decoration: none; cursor: pointer; }
+.controls > *:hover { border-color: #f1e6d6; }
+.controls button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid #9dff7a; outline-offset: 2px; }
+#status { min-height: 1.5em; font-style: italic; font-size: .9rem; color: #d8ccba; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.noscript { position: fixed; inset: 40% 12px auto; text-align: center; }
+
+/* The way out: chalked on the dark, with no box around it */
+#upstairs { position: fixed; top: 130px; right: 12px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 4px 6px; white-space: nowrap; color: #ffe6b5; font: italic bold 1.35rem/1.15 "Segoe Print", "Bradley Hand", cursive; text-decoration: none; text-shadow: 2px 2px 0 #000, 0 0 8px #000; transform: rotate(-3deg); }
+#upstairs svg { width: 38px; height: 46px; fill: none; stroke: #ffe6b5; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(2px 2px 0 #000); }
+#upstairs[data-dir="left"] svg { transform: rotate(-90deg); }
+#upstairs[data-dir="right"] svg { transform: rotate(90deg); }
+#upstairs:hover span, #upstairs:focus-visible span { text-decoration: underline wavy; }
+
+#carve-box { margin: auto; width: min(720px, 96vw); max-height: 96vh; overflow: auto; padding: 8px; background: transparent; color: #f1e6d6; border: 0; text-align: center; }
+#carve-box::backdrop { background: rgba(1, 3, 10, .93); }
+#carve-box h2 { font: italic bold 1.3rem "Segoe Print", "Bradley Hand", cursive; margin-bottom: 8px; }
+#carve-pad { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; box-shadow: 0 0 40px 18px #000 inset; border-radius: 40% 6% 38% 8% / 8% 36% 6% 40%; }
+#carve-box label { display: block; margin-top: 10px; font-size: .85rem; color: #b5a996; }
+#carve-box input { width: min(420px, 100%); padding: 6px; text-align: center; font: italic 1.2rem "Segoe Print", "Bradley Hand", cursive; background: transparent; color: #f1e6d6; border: 0; border-bottom: 2px dashed #8a7a6a; }
+#carve-box .tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 14px 0 6px; }
+#carve-box button { font: italic bold 1.05rem "Segoe Print", "Bradley Hand", cursive; padding: 6px 4px; background: none; color: #ffe6b5; border: 0; border-bottom: 2px solid #8a7a6a; cursor: pointer; }
+#carve-box p { font-size: .75rem; color: #b5a996; }
+
+/* Upstairs (home page) */
+.upstairs { background: #f6ead2; color: #3b2a1c; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; }
+.upstairs h1 { font-size: 2rem; margin-bottom: 8px; }
+.upstairs p { margin-bottom: 20px; }
+.upstairs a { color: #7a2330; }
+.upstairs :focus-visible { outline-color: #7a2330; }

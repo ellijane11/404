@@ -4,22 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
-  <title>404: Page not found</title>
+  <link rel="stylesheet" href="/style.css">
+  <title>404: The Cellar</title>
 </head>
-<body>
-  <main>
-    <!-- 1. What went wrong -->
-    <h1>404: Page not found</h1>
-    <p>Nothing exists at <code id="path"></code></p>
+<body class="cellar">
+  <canvas id="room" aria-hidden="true"></canvas>
+
+  <header>
+    <h1>404 &middot; This page doesn&rsquo;t exist</h1>
+    <p>Nothing is at <code id="path">this address</code>. You are underneath it.</p>
     <p id="reason"></p>
+  </header>
 
-    <!-- 2. Way home -->
-    <a href="/">Go home</a>
+  <a id="upstairs" href="/">
+    <svg aria-hidden="true" viewBox="0 0 60 70"><path d="M32 65 C26 50 35 34 29 8 M11 30 C20 23 24 15 29 6 C35 16 42 20 50 26 M34 61 C31 46 37 33 33 17"/></svg>
+    <span>upstairs,<br>to safety</span>
+  </a>
+  <p id="reading" class="sr-only" aria-live="polite"></p>
 
-    <!-- 3. Interaction (placeholder) -->
-    <button id="action" type="button">Search for it</button>
-    <p id="result" aria-live="polite"></p>
+  <main>
+    <p id="status" role="status"></p>
+    <p id="hint">Strike a match. Tap a paper to step closer. Move to the edge to turn. Best with sound.</p>
+    <div class="controls">
+      <button id="left" type="button" aria-label="Turn left">&#8592; Turn</button>
+      <button id="strike" type="button">Strike a match</button>
+      <button id="right" type="button" aria-label="Turn right">Turn &#8594;</button>
+      <button id="carve" type="button">Carve a message</button>
+      <button id="sound" type="button" aria-pressed="false">Sound: off</button>
+    </div>
   </main>
-  <script src="/script.js"></script>
+
+  <dialog id="carve-box" aria-labelledby="carve-label">
+    <h2 id="carve-label">Scratch something into the wall</h2>
+    <canvas id="carve-pad" width="1000" height="500" role="img" aria-label="Carving surface. Drag to carve, or type your words below."></canvas>
+    <label for="carve-text">Or type your words</label>
+    <input id="carve-text" maxlength="32" autocomplete="off">
+    <div class="tools">
+      <button id="carve-save" type="button">Press it into the wall</button>
+      <button id="carve-clear" type="button">Scrape it off</button>
+      <button id="carve-cancel" type="button">Walk away</button>
+    </div>
+    <p>Saved only in this browser.</p>
+  </dialog>
+
+  <section class="sr-only" aria-label="Clippings pinned to the cellar wall">
+    <ul id="clippings"></ul>
+  </section>
+
+  <noscript><p class="noscript">This page doesn&rsquo;t exist. <a href="/">Go back upstairs</a>.</p></noscript>
+
+  <script src="/sound.js"></script>
+  <script src="/cellar.js"></script>
 </body>
 </html>
